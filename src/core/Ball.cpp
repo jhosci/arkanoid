@@ -1,6 +1,9 @@
 #include "Ball.h"
+#include <stdexcept>
 
-Ball::Ball(vector2d position, vector2d velocity, float radius): position_(position), velocity_(velocity), radius_(radius) {}
+Ball::Ball(vector2d position, vector2d velocity, float radius): position_(position), velocity_(velocity), radius_(radius) {
+    if (radius_ <= 0) throw std::invalid_argument("Ball radius must be positive");
+}
 
 void Ball::updatePosition(float dt) {
     position_.x += velocity_.x * dt;

@@ -1,5 +1,6 @@
 #include <catch2/catch_test_macros.hpp>
 #include "Player.h"
+#include <stdexcept>
 
 TEST_CASE("Player manages lives, game-over state") {
     SECTION("New player starts with 3 lives, 0 score, level 1, and active game state") {
@@ -29,4 +30,10 @@ TEST_CASE("Player manages lives, game-over state") {
 
         CHECK(player.getLives() == 0);
     }
+}
+
+TEST_CASE("Player rejects negative lives, negative score, or level below 0 at construction") {
+    REQUIRE_THROWS_AS(Player(-1, 0, 1), std::invalid_argument);
+    REQUIRE_THROWS_AS(Player(3, -10, 1), std::invalid_argument);
+    REQUIRE_THROWS_AS(Player(3, 0, -1), std::invalid_argument);
 }

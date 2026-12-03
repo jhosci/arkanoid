@@ -1,6 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include "Arena.h"
 #include "Ball.h"
+#include <stdexcept>
 
 TEST_CASE("Arena detects wall contacts only when ball touches a boundary while moving toward it") {
     Arena arena({800.f, 600.f});
@@ -37,4 +38,9 @@ TEST_CASE("Arena detects wall contacts only when ball touches a boundary while m
         CHECK(arena.checkWallHit(Ball({10.f, 590.f}, {-100.f, 100.f}, radius)) == WallContact::Floor);
         CHECK(arena.checkWallHit(Ball({10.f, 10.f}, {-100.f, -100.f}, radius)) == WallContact::Ceiling);
     }
+}
+
+TEST_CASE("Arena rejects non-positive dimensions at construction") {
+    REQUIRE_THROWS_AS(Arena({0.f, 600.f}), std::invalid_argument);
+    REQUIRE_THROWS_AS(Arena({800.f, -100.f}), std::invalid_argument);
 }

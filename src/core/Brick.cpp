@@ -1,6 +1,12 @@
 #include "Brick.h"
+#include <stdexcept>
 
-Brick::Brick(vector2d position, vector2d size, int hp, int score): position_(position), size_(size), hp_(hp), score_(score) {}
+Brick::Brick(vector2d position, vector2d size, int hp, int score): position_(position), size_(size), hp_(hp), score_(score) {
+    if (hp_ <= 0) throw std::invalid_argument("Cannot create brick with 0 hp");
+    if (size_.x <= 0 || size.y <= 0) throw std::invalid_argument("Brick size must be positive");
+    if (score_ <= 0) throw std::invalid_argument("Brick score should not be negative");
+
+}
 
 void Brick::onHit(HitSide) {if(hp_ > 0) hp_ -= 1;}
 

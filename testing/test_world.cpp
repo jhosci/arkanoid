@@ -6,6 +6,7 @@
 #include <utility>
 #include <vector>
 #include "World.h"
+#include <stdexcept>
 
 using Catch::Approx;
 
@@ -250,4 +251,102 @@ TEST_CASE("Destroying the final brick clears the level and stops further ball mo
     world.tick(1.0f);
     CHECK(world.ball().getPosition().x == Approx(positionAtClear.x));
     CHECK(world.ball().getPosition().y == Approx(positionAtClear.y));
+}
+
+TEST_CASE("World ignores restart and startNextLevel unless in the matching terminal state") {
+    SECTION("Playing state ignores both restart and startNextLevel") {
+        World world = makePlayingWorld(Ball({400.f, 300.f}, {0.f, -100.f}, 10.f), parkedBrick(), Player(2, 50, 1));
+
+        world.restart();
+        world.startNextLevel();
+
+        CHECK(world.state() == GameState::Playing);
+        CHECK(world.player().getLives() == 2);
+        CHECK(world.player().getLevel() == 1);
+    }
+
+    SECTION("Serving state ignores both restart and startNextLevel") {
+        World world = makeServingWorld();
+
+        world.restart();
+        world.startNextLevel();
+
+        CHECK(world.state() == GameState::Serving);
+        CHECK(world.player().getLevel() == 1);
+    }
+
+    SECTION("GameOver ignores startNextLevel and Cleared ignores restart") {
+        World gameOverWorld = makeWorld(Ball({400.f, 300.f}, {0.f, 0.f}, 10.f), GameState::GameOver);
+        gameOverWorld.startNextLevel();
+        CHECK(gameOverWorld.state() == GameState::GameOver);
+
+        World clearedWorld = makeWorld(Ball({400.f, 300.f}, {0.f, 0.f}, 10.f), GameState::Cleared, {});
+        clearedWorld.restart();
+        CHECK(clearedWorld.state() == GameState::Cleared);
+    }
+}
+
+TEST_CASE("World restarts from GameOver by restoring starting player stats, rebuilding bricks, and entering Serving") {
+    BrickList bricks;
+    bricks.push_back(std::make_unique<Brick>(vector2d{100.f, 100.f}, vector2d{50.f, 20.f}, 1, 50));
+    World world = makePlayingWorld(Ball({125.f, 125.f}, {0.f, -100.f}, 10.f), std::move(bricks), Player(3, 0, 1));
+
+    world.tick(0.f);
+    REQUIRE(world.player().getScore() == 50);
+    REQUIRE(world.state() == GameState::Cleared);
+
+    world.startNextLevel();
+    REQUIRE(world.player().getLevel() == 2);
+    REQUIRE(world.state() == GameState::Serving);
+
+    for (int i = 0; i < 3; ++i) {
+        world.launchBall();
+        while (world.state() == GameState::Playing) {
+            world.tick(0.05f);
+        }
+    }
+    REQUIRE(world.state() == GameState::GameOver);
+    REQUIRE(world.player().getLives() == 0);
+
+    world.restart();
+
+    CHECK(world.state() == GameState::Serving);
+    CHECK(world.player().getLives() == 3);
+    CHECK(world.player().getScore() == 0);
+    CHECK(world.player().getLevel() == 1);
+    CHECK_FALSE(world.bricks().empty());
+    CHECK(world.ball().getPosition().x == Approx(400.f));
+    CHECK(world.ball().getPosition().y == Approx(540.f));
+}
+
+TEST_CASE("World advances to next level from Cleared, increments player level, and keeps score and lives") {
+    BrickList bricks;
+    bricks.push_back(std::make_unique<Brick>(vector2d{100.f, 100.f}, vector2d{50.f, 20.f}, 1, 50));
+    World world = makePlayingWorld(Ball({125.f, 125.f}, {0.f, -100.f}, 10.f), std::move(bricks), Player(2, 100, 1));
+
+    world.tick(0.f);
+    REQUIRE(world.state() == GameState::Cleared);
+
+    world.startNextLevel();
+
+    CHECK(world.state() == GameState::Serving);
+    CHECK(world.player().getLevel() == 2);
+    CHECK(world.player().getLives() == 2);
+    CHECK(world.player().getScore() == 150);
+    CHECK_FALSE(world.bricks().empty());
+    CHECK(world.ball().getPosition().x == Approx(400.f));
+    CHECK(world.ball().getPosition().y == Approx(540.f));
+}
+
+TEST_CASE("World bounces ball off an ArmoredBrick's armored side without dealing damage or scoring") {
+    BrickList bricks;
+    bricks.push_back(std::make_unique<ArmoredBrick>(vector2d{100.f, 100.f}, vector2d{50.f, 20.f}, 1, HitSide::Bottom, 30));
+    World world = makePlayingWorld(Ball({125.f, 125.f}, {0.f, -100.f}, 10.f), std::move(bricks));
+
+    world.tick(0.f);
+
+    CHECK(world.ball().getVelocity().y == Approx(100.f));
+    REQUIRE(world.bricks().size() == 1);
+    CHECK(world.bricks()[0]->getHp() == 1);
+    CHECK(world.player().getScore() == 0);
 }

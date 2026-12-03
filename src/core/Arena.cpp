@@ -1,7 +1,10 @@
 #include "Arena.h"
 #include "Ball.h"
+#include <stdexcept>
 
-Arena::Arena(vector2d size): size_(size) {}
+Arena::Arena(vector2d size): size_(size) {
+    if (size_.x <= 0.f || size_.y <= 0.f) throw std::invalid_argument("Arena dimensions must be positive");
+}
 
 WallContact Arena::checkWallHit(const Ball &ball) const {
     vector2d position = ball.getPosition();
