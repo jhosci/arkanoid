@@ -53,7 +53,9 @@ target_include_directories(GameCore PUBLIC src/include)
 add_executable(Arkanoid
     src/app/main.cpp
     src/app/Renderer.cpp
-    src/app/Controller.cpp)
+    src/app/Controller.cpp
+    src/app/Game.cpp
+    )
 target_link_libraries(Arkanoid PUBLIC GameCore SFML::Graphics)
 
 # UNIT TESTS
