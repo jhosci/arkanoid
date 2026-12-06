@@ -2,7 +2,7 @@
 #include <stdexcept>
 
 Player::Player(int lives, int score, int level): lives_(lives), score_(score), level_(level) {
-    if (lives <= 0) throw std::invalid_argument("Cannot create player with 0 hp");
+    if (lives <= 0) throw std::invalid_argument("Cannot create player with <=0 hp");
     if (score_ < 0) throw std::invalid_argument("Cannot create player with negative score");
     if (level_ < 0) throw std::invalid_argument("Cannot create player on negative level");
 

@@ -272,7 +272,7 @@ TEST_CASE("World ignores restart and startNextLevel unless in the matching termi
         world.startNextLevel();
 
         CHECK(world.state() == GameState::Serving);
-        CHECK(world.player().getLevel() == 1);
+        CHECK(world.player().getLevel() == 0);
     }
 
     SECTION("GameOver ignores startNextLevel and Cleared ignores restart") {

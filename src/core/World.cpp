@@ -26,9 +26,6 @@ vector2d calculateBounce(const Ball &ball, const Paddle &paddle) {
 }
 }
 
-
-
-
 World::World(Ball ball, Arena arena, Player player, Paddle paddle, std::vector<std::unique_ptr<Brick>> bricks, GameState state):
     ball_(ball),
     arena_(arena),
@@ -36,12 +33,21 @@ World::World(Ball ball, Arena arena, Player player, Paddle paddle, std::vector<s
     paddle_(paddle),
     bricks_(std::move(bricks)),
     state_(state),
-    startingPlayer_(player)
-    {if (state_ == GameState::Serving) {createBallOnPaddle();}}
+    initialPlayer_(player),
+    levelBuilder_(arena_.getSize())
+    {if (state_ == GameState::Serving) createBallOnPaddle();}
+
+World::World(Ball ball, Arena arena, Player player, Paddle paddle, GameState state):
+    World(ball, arena, player, paddle, {}, state)
+    {if (state_ == GameState::Serving) beginLevel();}
 
 void World::beginLevel() {
-    bricks_ = createLevel(player_.getLevel(), arena_.getSize());
+    const int level = player_.getLevel();
+
+    bricks_ = (level == 0) ? levelBuilder_.demoLevel() : levelBuilder_.demoLevel();//UNCOMMENT THIS ONCE HAVE GENERATOR : levelBuilder_.build(levelGenerator_.generate(level));
     
+
+
     state_ = GameState::Serving;
     createBallOnPaddle();
 }
@@ -49,7 +55,7 @@ void World::beginLevel() {
 void World::restart() {
     if (state_ != GameState::GameOver) return;
 
-    player_ = startingPlayer_;
+    player_ = initialPlayer_;
     beginLevel();
 }
 

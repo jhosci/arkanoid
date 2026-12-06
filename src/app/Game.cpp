@@ -9,10 +9,9 @@ const vector2d arenaSize{windowWidth, windowHeight};
 return World(Ball({0.f, 0.f}, {0.f, 0.f}, 8.f),           
             Arena(arenaSize),
             Player(),
-            Paddle({350.f, windowHeight * .95f}, {100.f, 10.f}, 600.f, 0.f, arenaSize.x),
-            createLevel(1, arenaSize));
-        }
-
+            Paddle({350.f, windowHeight * .95f}, {100.f, 10.f}, 600.f, 0.f, arenaSize.x)
+        );
+    }
 }
 
 Game::Game():

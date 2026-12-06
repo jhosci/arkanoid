@@ -3,12 +3,12 @@
 #include <stdexcept>
 
 TEST_CASE("Player manages lives, game-over state") {
-    SECTION("New player starts with 3 lives, 0 score, level 1, and active game state") {
+    SECTION("New player starts with 3 lives, 0 score, level 0, and active game state") {
         Player player;
 
         CHECK(player.getLives() == 3);
         CHECK(player.getScore() == 0);
-        CHECK(player.getLevel() == 1);
+        CHECK(player.getLevel() == 0);
         CHECK_FALSE(player.gameOver());
     }
 

@@ -19,7 +19,8 @@ class World {
         Paddle paddle_;
         std::vector<std::unique_ptr<Brick>> bricks_;
         GameState state_; 
-        Player startingPlayer_; // used to reset the game
+        Player initialPlayer_; // used to reset the game
+        LevelBuilder levelBuilder_;
         
         void beginLevel();
         // put a ball on the paddle, for serving
@@ -30,8 +31,12 @@ class World {
         // call std removing method of vector for bricks that have isDestroyed true
         void removeDestroyedBricks();
     public:
-        World(Ball ball, Arena arena, Player player, Paddle paddle, std::vector<std::unique_ptr<Brick>> bricks,
-        GameState state = GameState::Serving);
+        // Builds its own level (what Game uses)
+        World(Ball ball, Arena arena, Player player, Paddle paddle, GameState state = GameState::Serving);
+
+        // Takes explicit bricks (what tests use)
+        World(Ball ball, Arena arena, Player player, Paddle paddle, std::vector<std::unique_ptr<Brick>> bricks, GameState state);
+
 
         // core behavior
 

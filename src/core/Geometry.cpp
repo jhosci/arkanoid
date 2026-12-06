@@ -21,4 +21,4 @@ HitSide circleHitRectangle(vector2d circlePosition, float circleRadius,vector2d 
     }
 }
 
-float radians(float angle) {return angle * std::numbers::pi / 180.0f;}
+float radians(float angle) {return angle * std::numbers::pi_v<float> / 180.0f;}

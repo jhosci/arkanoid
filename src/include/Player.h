@@ -8,7 +8,7 @@ class Player {
         int score_;
         int level_;
     public:
-        Player(int lives=3, int score=0, int level=1);
+        Player(int lives=3, int score=0, int level=0); //level zero is precoded demo
 
 
         void nextLevel();
