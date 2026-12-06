@@ -7,7 +7,7 @@
 
 using Catch::Approx;
 
-TEST_CASE("LevelBuilder constructs brick grid with calculated positions, HP, and scores") {
+TEST_CASE("LevelBuilder constructs brick grid with calculated positions, HP, and scores", "[levelbuilder]") {
     const vector2d arenaSize{800.f, 600.f};
     const LevelBuilder builder(arenaSize);
 
@@ -50,14 +50,14 @@ TEST_CASE("LevelBuilder constructs brick grid with calculated positions, HP, and
     }
 }
 
-TEST_CASE("LevelBuilder rejects a layout of the wrong size") {
+TEST_CASE("LevelBuilder rejects a layout of the wrong size", "[levelbuilder]") {
     const LevelBuilder builder({800.f, 600.f});
 
     REQUIRE_THROWS_AS(builder.build(Layout(COLUMNS * ROWS - 1, 1)), std::invalid_argument);
     REQUIRE_THROWS_AS(builder.build(Layout{}), std::invalid_argument);
 }
 
-TEST_CASE("LevelBuilder rejects non-positive arena dimensions") {
+TEST_CASE("LevelBuilder rejects non-positive arena dimensions", "[levelbuilder]") {
     REQUIRE_THROWS_AS(LevelBuilder({0.f, 600.f}), std::invalid_argument);
     REQUIRE_THROWS_AS(LevelBuilder({800.f, -1.f}), std::invalid_argument);
 }

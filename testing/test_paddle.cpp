@@ -5,7 +5,7 @@
 
 using Catch::Approx;
 
-TEST_CASE("Paddle moves horizontally by speed * dt and clamps within arena bounds") {
+TEST_CASE("Paddle moves horizontally by speed * dt and clamps within arena bounds", "[paddle]") {
     SECTION("Paddle shifts right and left proportionally to elapsed time") {
         Paddle paddle({350.f, 550.f}, {100.f, 20.f}, 300.f, 0.f, 800.f);
 
@@ -41,7 +41,7 @@ TEST_CASE("Paddle moves horizontally by speed * dt and clamps within arena bound
     }
 }
 
-TEST_CASE("Paddle rejects invalid dimensions, negative velocity, or bounds narrower than paddle") {
+TEST_CASE("Paddle rejects invalid dimensions, negative velocity, or bounds narrower than paddle", "[paddle]") {
     REQUIRE_THROWS_AS(Paddle({350.f, 550.f}, {0.f, 20.f}, 300.f, 0.f, 800.f), std::invalid_argument);
     REQUIRE_THROWS_AS(Paddle({350.f, 550.f}, {100.f, -5.f}, 300.f, 0.f, 800.f), std::invalid_argument);
     REQUIRE_THROWS_AS(Paddle({350.f, 550.f}, {100.f, 20.f}, -10.f, 0.f, 800.f), std::invalid_argument);

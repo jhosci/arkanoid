@@ -3,7 +3,7 @@
 #include "Ball.h"
 #include <stdexcept>
 
-TEST_CASE("Arena detects wall contacts only when ball touches a boundary while moving toward it") {
+TEST_CASE("Arena detects wall contacts only when ball touches a boundary while moving toward it", "[arena]") {
     Arena arena({800.f, 600.f});
     const float radius = 10.f;
 
@@ -40,7 +40,7 @@ TEST_CASE("Arena detects wall contacts only when ball touches a boundary while m
     }
 }
 
-TEST_CASE("Arena rejects non-positive dimensions at construction") {
+TEST_CASE("Arena rejects non-positive dimensions at construction", "[arena]") {
     REQUIRE_THROWS_AS(Arena({0.f, 600.f}), std::invalid_argument);
     REQUIRE_THROWS_AS(Arena({800.f, -100.f}), std::invalid_argument);
 }

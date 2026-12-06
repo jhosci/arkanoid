@@ -76,7 +76,7 @@ add_executable(tests
     
 target_link_libraries(tests PUBLIC Catch2::Catch2WithMain GameCore)
 
-catch_discover_tests(tests)
+catch_discover_tests(tests ADD_TAGS_AS_LABELS)
 
 # copying ./assets folder to Arkanoid executable directory to avoid filepath errs
 add_custom_command(TARGET Arkanoid POST_BUILD

@@ -39,7 +39,7 @@ World makePlayingWorld(Ball ball, BrickList bricks = parkedBrick(), Player playe
 }
 }
 
-TEST_CASE("A new world starts in Serving with a stationary ball centered on the paddle") {
+TEST_CASE("A new world starts in Serving with a stationary ball centered on the paddle", "[world][serving]") {
     World world = makeServingWorld();
 
     CHECK(world.state() == GameState::Serving);
@@ -49,7 +49,7 @@ TEST_CASE("A new world starts in Serving with a stationary ball centered on the 
     CHECK(world.ball().getVelocity().y == Approx(0.f));
 }
 
-TEST_CASE("Moving the paddle during Serving moves the ball along with it") {
+TEST_CASE("Moving the paddle during Serving moves the ball along with it", "[world][serving]") {
     World world = makeServingWorld();
 
     world.movePaddleRight(0.1f);
@@ -59,7 +59,7 @@ TEST_CASE("Moving the paddle during Serving moves the ball along with it") {
     CHECK(world.ball().getPosition().x == Approx(430.f));
 }
 
-TEST_CASE("Launching the ball enters Playing with an upward-right velocity") {
+TEST_CASE("Launching the ball enters Playing with an upward-right velocity", "[world][serving]") {
     World world = makeServingWorld();
 
     world.launchBall();
@@ -69,7 +69,7 @@ TEST_CASE("Launching the ball enters Playing with an upward-right velocity") {
     CHECK(world.ball().getVelocity().x > 0.f);
 }
 
-TEST_CASE("launchBall is ignored unless the world is Serving") {
+TEST_CASE("launchBall is ignored unless the world is Serving", "[world][serving]") {
     World world = makePlayingWorld(Ball({400.f, 300.f}, {-50.f, 80.f}, 10.f));
 
     world.launchBall();
@@ -78,7 +78,7 @@ TEST_CASE("launchBall is ignored unless the world is Serving") {
     CHECK(world.ball().getVelocity().y == Approx(80.f));
 }
 
-TEST_CASE("A Playing tick advances the ball by velocity * dt") {
+TEST_CASE("A Playing tick advances the ball by velocity * dt", "[world][loop]") {
     World world = makePlayingWorld(Ball({400.f, 300.f}, {100.f, 50.f}, 10.f));
 
     world.tick(0.1f);
@@ -87,7 +87,7 @@ TEST_CASE("A Playing tick advances the ball by velocity * dt") {
     CHECK(world.ball().getPosition().y == Approx(305.f));
 }
 
-TEST_CASE("Ticking in GameOver changes nothing") {
+TEST_CASE("Ticking in GameOver changes nothing", "[world][loop]") {
     World world = makeWorld(Ball({400.f, 300.f}, {100.f, 100.f}, 10.f), GameState::GameOver);
 
     world.tick(1.0f);
@@ -97,7 +97,7 @@ TEST_CASE("Ticking in GameOver changes nothing") {
     CHECK(world.state() == GameState::GameOver);
 }
 
-TEST_CASE("A ball hitting the ceiling bounces back down") {
+TEST_CASE("A ball hitting the ceiling bounces back down", "[world][walls]") {
     World world = makePlayingWorld(Ball({400.f, 10.f}, {0.f, -100.f}, 10.f));
 
     world.tick(0.f);
@@ -106,7 +106,7 @@ TEST_CASE("A ball hitting the ceiling bounces back down") {
     CHECK(world.ball().getVelocity().y == Approx(100.f));
 }
 
-TEST_CASE("A ball hitting a side wall reverses its horizontal velocity") {
+TEST_CASE("A ball hitting a side wall reverses its horizontal velocity", "[world][walls]") {
     World world = makePlayingWorld(Ball({10.f, 300.f}, {-100.f, 50.f}, 10.f));
 
     world.tick(0.f);
@@ -115,7 +115,7 @@ TEST_CASE("A ball hitting a side wall reverses its horizontal velocity") {
     CHECK(world.ball().getVelocity().y == Approx(50.f));
 }
 
-TEST_CASE("Losing the ball with lives remaining costs a life and puts it back on the paddle") {
+TEST_CASE("Losing the ball with lives remaining costs a life and puts it back on the paddle", "[world][walls]") {
     World world = makePlayingWorld(Ball({400.f, 590.f}, {0.f, 100.f}, 10.f), parkedBrick(), Player(3));
 
     world.tick(0.f);
@@ -128,7 +128,7 @@ TEST_CASE("Losing the ball with lives remaining costs a life and puts it back on
     CHECK(world.ball().getVelocity().y == Approx(0.f));
 }
 
-TEST_CASE("Losing the ball on the last life transitions the world to GameOver") {
+TEST_CASE("Losing the ball on the last life transitions the world to GameOver", "[world][walls]") {
     World world = makePlayingWorld(Ball({400.f, 590.f}, {0.f, 100.f}, 10.f), parkedBrick(), Player(1));
 
     world.tick(0.f);
@@ -137,7 +137,7 @@ TEST_CASE("Losing the ball on the last life transitions the world to GameOver") 
     CHECK(world.state() == GameState::GameOver);
 }
 
-TEST_CASE("A ball hitting the center of the paddle bounces straight up") {
+TEST_CASE("A ball hitting the center of the paddle bounces straight up", "[world][paddle]") {
     World world = makePlayingWorld(Ball({400.f, 545.f}, {0.f, 100.f}, 10.f));
 
     world.tick(0.f);
@@ -146,7 +146,7 @@ TEST_CASE("A ball hitting the center of the paddle bounces straight up") {
     CHECK(world.ball().getVelocity().y == Approx(-100.f));
 }
 
-TEST_CASE("A ball hitting the right edge of the paddle bounces at 75 degrees and keeps its speed") {
+TEST_CASE("A ball hitting the right edge of the paddle bounces at 75 degrees and keeps its speed", "[world][paddle]") {
     World world = makePlayingWorld(Ball({450.f, 545.f}, {0.f, 100.f}, 10.f));
 
     world.tick(0.f);
@@ -160,7 +160,7 @@ TEST_CASE("A ball hitting the right edge of the paddle bounces at 75 degrees and
     CHECK(angleFromVerticalDeg == Approx(75.f).margin(0.01f));
 }
 
-TEST_CASE("A ball moving upward through the paddle is not deflected") {
+TEST_CASE("A ball moving upward through the paddle is not deflected", "[world][paddle]") {
     World world = makePlayingWorld(Ball({420.f, 545.f}, {0.f, -100.f}, 10.f));
 
     world.tick(0.f);
@@ -169,7 +169,7 @@ TEST_CASE("A ball moving upward through the paddle is not deflected") {
     CHECK(world.ball().getVelocity().y == Approx(-100.f));
 }
 
-TEST_CASE("A ball touching the side of the paddle instead of its top face is ignored") {
+TEST_CASE("A ball touching the side of the paddle instead of its top face is ignored", "[world][paddle]") {
     World world = makePlayingWorld(Ball({345.f, 560.f}, {50.f, 100.f}, 10.f));
 
     world.tick(0.f);
@@ -178,7 +178,7 @@ TEST_CASE("A ball touching the side of the paddle instead of its top face is ign
     CHECK(world.ball().getVelocity().y == Approx(100.f));
 }
 
-TEST_CASE("A 1-hp brick hit from below is destroyed, scores, and keeps Playing if another brick remains") {
+TEST_CASE("A 1-hp brick hit from below is destroyed, scores, and keeps Playing if another brick remains", "[world][bricks]") {
     BrickList bricks = parkedBrick();
     bricks.push_back(std::make_unique<Brick>(vector2d{100.f, 100.f}, vector2d{50.f, 20.f}, 1));
     World world = makePlayingWorld(Ball({125.f, 125.f}, {0.f, -100.f}, 10.f), std::move(bricks));
@@ -191,7 +191,7 @@ TEST_CASE("A 1-hp brick hit from below is destroyed, scores, and keeps Playing i
     CHECK(world.state() == GameState::Playing);
 }
 
-TEST_CASE("A ball hitting the side of a brick reverses its horizontal velocity") {
+TEST_CASE("A ball hitting the side of a brick reverses its horizontal velocity", "[world][bricks]") {
     BrickList bricks;
     bricks.push_back(std::make_unique<Brick>(vector2d{100.f, 100.f}, vector2d{50.f, 20.f}, 2));
     World world = makePlayingWorld(Ball({95.f, 110.f}, {100.f, 0.f}, 10.f), std::move(bricks));
@@ -202,7 +202,7 @@ TEST_CASE("A ball hitting the side of a brick reverses its horizontal velocity")
     CHECK(world.ball().getVelocity().y == Approx(0.f));
 }
 
-TEST_CASE("A ball overlapping a brick while moving away does not damage it") {
+TEST_CASE("A ball overlapping a brick while moving away does not damage it", "[world][bricks]") {
     BrickList bricks;
     bricks.push_back(std::make_unique<Brick>(vector2d{100.f, 100.f}, vector2d{50.f, 20.f}, 1));
     World world = makePlayingWorld(Ball({125.f, 125.f}, {0.f, 100.f}, 10.f), std::move(bricks));
@@ -213,7 +213,7 @@ TEST_CASE("A ball overlapping a brick while moving away does not damage it") {
     CHECK(world.bricks()[0]->getHp() == 1);
 }
 
-TEST_CASE("A 2-hp brick survives its first hit without scoring and is not hit again by a second tick") {
+TEST_CASE("A 2-hp brick survives its first hit without scoring and is not hit again by a second tick", "[world][bricks]") {
     BrickList bricks;
     bricks.push_back(std::make_unique<Brick>(vector2d{100.f, 100.f}, vector2d{50.f, 20.f}, 2, 20));
     World world = makePlayingWorld(Ball({125.f, 125.f}, {0.f, -100.f}, 10.f), std::move(bricks));
@@ -227,7 +227,7 @@ TEST_CASE("A 2-hp brick survives its first hit without scoring and is not hit ag
     CHECK(world.bricks()[0]->getHp() == 1);
 }
 
-TEST_CASE("A ball hitting the seam between two adjacent bricks damages only one of them") {
+TEST_CASE("A ball hitting the seam between two adjacent bricks damages only one of them", "[world][bricks]") {
     BrickList bricks;
     bricks.push_back(std::make_unique<Brick>(vector2d{100.f, 100.f}, vector2d{50.f, 20.f}, 2));
     bricks.push_back(std::make_unique<Brick>(vector2d{150.f, 100.f}, vector2d{50.f, 20.f}, 2));
@@ -239,7 +239,7 @@ TEST_CASE("A ball hitting the seam between two adjacent bricks damages only one 
     CHECK((world.bricks()[0]->getHp() + world.bricks()[1]->getHp()) == 3);
 }
 
-TEST_CASE("Destroying the final brick clears the level and stops further ball movement") {
+TEST_CASE("Destroying the final brick clears the level and stops further ball movement", "[world][bricks]") {
     BrickList bricks;
     bricks.push_back(std::make_unique<Brick>(vector2d{100.f, 100.f}, vector2d{50.f, 20.f}, 1));
     World world = makePlayingWorld(Ball({125.f, 125.f}, {0.f, -100.f}, 10.f), std::move(bricks));
@@ -253,7 +253,7 @@ TEST_CASE("Destroying the final brick clears the level and stops further ball mo
     CHECK(world.ball().getPosition().y == Approx(positionAtClear.y));
 }
 
-TEST_CASE("World ignores restart and startNextLevel unless in the matching terminal state") {
+TEST_CASE("World ignores restart and startNextLevel unless in the matching terminal state", "[world][lifecycle]") {
     SECTION("Playing state ignores both restart and startNextLevel") {
         World world = makePlayingWorld(Ball({400.f, 300.f}, {0.f, -100.f}, 10.f), parkedBrick(), Player(2, 50, 1));
 
@@ -286,7 +286,7 @@ TEST_CASE("World ignores restart and startNextLevel unless in the matching termi
     }
 }
 
-TEST_CASE("World restarts from GameOver by restoring starting player stats, rebuilding bricks, and entering Serving") {
+TEST_CASE("World restarts from GameOver by restoring starting player stats, rebuilding bricks, and entering Serving", "[world][lifecycle]") {
     BrickList bricks;
     bricks.push_back(std::make_unique<Brick>(vector2d{100.f, 100.f}, vector2d{50.f, 20.f}, 1, 50));
     World world = makePlayingWorld(Ball({125.f, 125.f}, {0.f, -100.f}, 10.f), std::move(bricks), Player(3, 0, 1));
@@ -319,7 +319,7 @@ TEST_CASE("World restarts from GameOver by restoring starting player stats, rebu
     CHECK(world.ball().getPosition().y == Approx(540.f));
 }
 
-TEST_CASE("World advances to next level from Cleared, increments player level, and keeps score and lives") {
+TEST_CASE("World advances to next level from Cleared, increments player level, and keeps score and lives", "[world][lifecycle]") {
     BrickList bricks;
     bricks.push_back(std::make_unique<Brick>(vector2d{100.f, 100.f}, vector2d{50.f, 20.f}, 1, 50));
     World world = makePlayingWorld(Ball({125.f, 125.f}, {0.f, -100.f}, 10.f), std::move(bricks), Player(2, 100, 1));
@@ -338,7 +338,7 @@ TEST_CASE("World advances to next level from Cleared, increments player level, a
     CHECK(world.ball().getPosition().y == Approx(540.f));
 }
 
-TEST_CASE("World bounces ball off an ArmoredBrick's armored side without dealing damage or scoring") {
+TEST_CASE("World bounces ball off an ArmoredBrick's armored side without dealing damage or scoring", "[world][bricks]") {
     BrickList bricks;
     bricks.push_back(std::make_unique<ArmoredBrick>(vector2d{100.f, 100.f}, vector2d{50.f, 20.f}, 1, HitSide::Bottom, 30));
     World world = makePlayingWorld(Ball({125.f, 125.f}, {0.f, -100.f}, 10.f), std::move(bricks));

@@ -2,7 +2,7 @@
 #include "Brick.h"
 #include <stdexcept>
 
-TEST_CASE("Brick tracks hit points and marks itself destroyed only when HP reaches zero") {
+TEST_CASE("Brick tracks hit points and marks itself destroyed only when HP reaches zero", "[brick]") {
     SECTION("Brick with 3 HP survives two hits and is destroyed on the third") {
         Brick brick({100.f, 100.f}, {50.f, 20.f}, 3);
 
@@ -25,7 +25,7 @@ TEST_CASE("Brick tracks hit points and marks itself destroyed only when HP reach
     }
 }
 
-TEST_CASE("Brick rejects non-positive size, non-positive HP, or negative score at construction") {
+TEST_CASE("Brick rejects non-positive size, non-positive HP, or negative score at construction", "[brick]") {
     REQUIRE_THROWS_AS(Brick({0.f, 0.f}, {0.f, 20.f}, 1), std::invalid_argument);
     REQUIRE_THROWS_AS(Brick({0.f, 0.f}, {50.f, -10.f}, 1), std::invalid_argument);
     REQUIRE_THROWS_AS(Brick({0.f, 0.f}, {50.f, 20.f}, 0), std::invalid_argument);
@@ -33,7 +33,7 @@ TEST_CASE("Brick rejects non-positive size, non-positive HP, or negative score a
     REQUIRE_THROWS_AS(Brick({0.f, 0.f}, {50.f, 20.f}, 1, -10), std::invalid_argument);
 }
 
-TEST_CASE("ArmoredBrick ignores damage on its armored side and takes damage from other sides") {
+TEST_CASE("ArmoredBrick ignores damage on its armored side and takes damage from other sides", "[brick][armored]") {
     ArmoredBrick brick({100.f, 100.f}, {50.f, 20.f}, 2, HitSide::Bottom);
 
     brick.onHit(HitSide::Bottom);

@@ -5,7 +5,7 @@
 
 using Catch::Approx;
 
-TEST_CASE("circleHitRectangle identifies which rectangle face the circle collides with") {
+TEST_CASE("circleHitRectangle identifies which rectangle face the circle collides with", "[geometry]") {
     const vector2d brickPos{100.0f, 100.0f};
     const vector2d brickSize{50.0f, 20.0f};
     const float radius = 10.0f;
@@ -30,6 +30,6 @@ TEST_CASE("circleHitRectangle identifies which rectangle face the circle collide
     }
 }
 
-TEST_CASE("Radians converts degrees to radians accurately") {
+TEST_CASE("Radians converts degrees to radians accurately", "[geometry]") {
     CHECK(radians(180.0f) == Approx(std::numbers::pi));
 }
