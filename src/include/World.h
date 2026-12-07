@@ -5,6 +5,8 @@
 #include "Paddle.h"
 #include "Brick.h"
 #include "LevelBuilder.h"
+#include "LevelGenerator.h"
+#include "LevelParameters.h"
 #include <vector>
 #include <memory>
 
@@ -21,6 +23,7 @@ class World {
         GameState state_; 
         Player initialPlayer_; // used to reset the game
         LevelBuilder levelBuilder_;
+        LevelGenerator levelGenerator_;
         
         void beginLevel();
         // put a ball on the paddle, for serving

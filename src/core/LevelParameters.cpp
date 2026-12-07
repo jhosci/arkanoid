@@ -1,9 +1,8 @@
 #include "LevelParameters.h"
 #include <algorithm>
 
-LevelParameters parametersForLevel(int level) {
-    const int n = level - 1;
-
+LevelParameters LevelParameters::forLevel(int level) {
+    const int n = std::max(level, 1) - 1; // so that 0 level gets lv1 speed and such
     return {
         // fill from 35% to amx 85%, raising 5%/lvl
         std::min(0.85f, 0.35f + 0.05f * n),

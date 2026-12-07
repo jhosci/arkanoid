@@ -44,9 +44,7 @@ World::World(Ball ball, Arena arena, Player player, Paddle paddle, GameState sta
 void World::beginLevel() {
     const int level = player_.getLevel();
 
-    bricks_ = (level == 0) ? levelBuilder_.demoLevel() : levelBuilder_.demoLevel();//UNCOMMENT THIS ONCE HAVE GENERATOR : levelBuilder_.build(levelGenerator_.generate(level));
-    
-
+    bricks_ = (level == 0) ? levelBuilder_.demoLevel() : levelBuilder_.build(levelGenerator_.generate(level));
 
     state_ = GameState::Serving;
     createBallOnPaddle();
@@ -145,7 +143,7 @@ void World::movePaddleRight(float dt) {paddle_.moveRight(dt);}
 void World::launchBall() {
     if (state_ != GameState::Serving) return;
 
-    float netVelocity = 400.0f;
+    const float netVelocity = LevelParameters::forLevel(player_.getLevel()).ballSpeed;
     float angle = radians(15); //might later randomize it
     float velocityX = netVelocity * std::sin(angle);
     float velocityY = netVelocity * std::cos(angle) * -1;

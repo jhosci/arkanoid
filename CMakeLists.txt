@@ -45,6 +45,8 @@ set(GAME_CORE_SOURCES
     src/core/World.cpp
     src/core/Geometry.cpp
     src/core/LevelBuilder.cpp
+    src/core/LevelParameters.cpp
+    src/core/LevelGenerator.cpp
 )
 
 add_library(GameCore ${GAME_CORE_SOURCES})
@@ -72,6 +74,7 @@ add_executable(tests
     testing/test_paddle.cpp
     testing/test_player.cpp
     testing/test_world.cpp
+    testing/test_levelgenerator.cpp
     )
     
 target_link_libraries(tests PUBLIC Catch2::Catch2WithMain GameCore)
