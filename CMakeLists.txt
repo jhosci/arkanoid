@@ -75,6 +75,7 @@ add_executable(tests
     testing/test_player.cpp
     testing/test_world.cpp
     testing/test_levelgenerator.cpp
+    testing/test_levelparameters.cpp
     )
     
 target_link_libraries(tests PUBLIC Catch2::Catch2WithMain GameCore)
