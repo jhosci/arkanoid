@@ -24,6 +24,9 @@ class World {
         Player initialPlayer_; // used to reset the game
         LevelBuilder levelBuilder_;
         LevelGenerator levelGenerator_;
+
+        // one physicscs step of a Playing world; subtick
+        void step(float dt);
         
         void beginLevel();
         void startNewGame();

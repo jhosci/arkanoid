@@ -167,27 +167,31 @@ void World::tick(float dt) {
 
     case GameState::Cleared:
         return;
-    
+
     case GameState::GameOver:
-       return;
+        return;
 
     case GameState::Playing:
         break;
     }
 
+    // 700 px/s (speed cap) * 1/30 s (Game's maxDt) / 4 = 5.8 px per step,
+    // under the ball radius (8 px).
+    constexpr int substeps = 4;
+    for (int i = 0; i < substeps && state_ == GameState::Playing; ++i) step(dt / substeps);
+}
+
+void World::step(float dt) {
     ball_.updatePosition(dt);
 
     handleWalls();
-    if (state_ != GameState::Playing) return; 
+    if (state_ != GameState::Playing) return;
 
     handlePaddleHit();
-
     handleBrickHit();
-
     removeDestroyedBricks();
 
     if (bricks_.empty()) state_ = GameState::Cleared;
-
 }
 
 // dev tools
