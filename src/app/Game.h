@@ -22,6 +22,8 @@ private:
     Controller controller_;
     Renderer renderer_;
 
+    bool devMenuOpen_ = false;
+
     void processEvents();
     void update(float dt);
     void render();

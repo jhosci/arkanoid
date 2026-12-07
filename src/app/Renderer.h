@@ -26,5 +26,7 @@ class Renderer {
 
         // takes all the other private drawing methods and puts them on screen
         void drawAll(sf::RenderTarget& target, const World& world) const;
+        // dev menu overlay: key list and current level
+        void drawDevMenu(sf::RenderTarget& target, const World& world) const;
 };
  

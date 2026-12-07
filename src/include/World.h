@@ -25,6 +25,7 @@ class World {
         LevelBuilder levelBuilder_;
         LevelGenerator levelGenerator_;
         
+        void beginLevel();
         void startNewGame();
         // put a ball on the paddle, for serving
         void createBallOnPaddle(); 
@@ -61,5 +62,11 @@ class World {
         const Player& player() const { return player_; }
         const std::vector<std::unique_ptr<Brick>>& bricks() const { return bricks_; }
         GameState state() const { return state_; }
+
+        // dev tools (showcase): work in any game state
+        void jumpToLevel(int level);
+        void forceRestart();
+        void forceGameOver();
+        void forceClear();
 
     };

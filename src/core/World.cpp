@@ -33,7 +33,7 @@ World::World(Ball ball, Arena arena, Player player, Paddle paddle, std::vector<s
     paddle_(paddle),
     bricks_(std::move(bricks)),
     state_(state),
-    initialPlayer_(Player(3,0,1)),
+    initialPlayer_(player),
     levelBuilder_(arena_.getSize())
     {if (state_ == GameState::Serving) createBallOnPaddle();}
 
@@ -50,11 +50,17 @@ void World::beginLevel() {
     createBallOnPaddle();
 }
 
+void World::startNewGame() {
+    // a restart never replays the demo: level 0 is only the first-run intro
+    player_ = Player(initialPlayer_.getLives(), initialPlayer_.getScore(),
+                     std::max(initialPlayer_.getLevel(), 1));
+    beginLevel();
+}
+
 void World::restart() {
     if (state_ != GameState::GameOver) return;
 
-    player_ = initialPlayer_;
-    beginLevel();
+    startNewGame();
 }
 
 void World::startNextLevel() {
@@ -184,3 +190,24 @@ void World::tick(float dt) {
 
 }
 
+// dev tools
+
+void World::jumpToLevel(int level) {
+    // a dead player gets the starting lives back, otherwise the world would be
+    // Serving with 0 lives
+    const int lives = player_.gameOver() ? initialPlayer_.getLives() : player_.getLives();
+    player_ = Player(lives, player_.getScore(), std::max(level, 0));
+    beginLevel();
+}
+
+void World::forceRestart() {startNewGame();}
+
+void World::forceGameOver() {
+    while (!player_.gameOver()) player_.loseLife();
+    state_ = GameState::GameOver;
+}
+
+void World::forceClear() {
+    bricks_.clear();
+    state_ = GameState::Cleared;
+}

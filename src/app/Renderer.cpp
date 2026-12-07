@@ -1,6 +1,8 @@
 #include "Renderer.h"
 
 namespace {
+    sf::Vector2f vectorSFML(vector2d v) {return {v.x, v.y};}
+
     // color by current HP: green 1, yellow 2, orange 3, red 4, purple 5 and up
     sf::Color brickColor(int hp) {
         switch (hp) {
@@ -135,4 +137,17 @@ void Renderer::drawStateOverlay(sf::RenderTarget& target, const World& world) co
     drawText(target, message, 48, {size.x / 2.f, size.y * 0.4f}, 0.5f);
     const std::string hint = (world.state() == GameState::GameOver) ? "Press ENTER to restart": "Press ENTER to continue";
     drawText(target, hint, 20, {size.x / 2.f, size.y * 0.4f + 70.f}, 0.5f);
+}
+
+void Renderer::drawDevMenu(sf::RenderTarget& target, const World& world) const {
+    const std::string text =
+        "DEV MENU (F1)\n"
+        "Level: " + std::to_string(world.player().getLevel()) + "\n\n"
+        "F2  next level\n"
+        "F3  previous level\n"
+        "F4  restart\n"
+        "F5  game over\n"
+        "F6  clear level";
+
+    drawText(target, text, 16, {10.f, 36.f}, 0.f);
 }
