@@ -9,7 +9,7 @@ struct LevelParameters {
     int maxHP;
     float ballSpeed;
 
-    // FACTORY (mam was, wzorce projektowe!) func to return LevelParameters with increaseed difficulty basaed on level
+    // named constructor: level -> parameters
     static LevelParameters forLevel(int level);
 };
 

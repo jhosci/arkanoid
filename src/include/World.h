@@ -25,7 +25,7 @@ class World {
         LevelBuilder levelBuilder_;
         LevelGenerator levelGenerator_;
         
-        void beginLevel();
+        void startNewGame();
         // put a ball on the paddle, for serving
         void createBallOnPaddle(); 
         void handleWalls();

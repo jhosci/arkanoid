@@ -31,5 +31,5 @@ TEST_CASE("circleHitRectangle identifies which rectangle face the circle collide
 }
 
 TEST_CASE("Radians converts degrees to radians accurately", "[geometry]") {
-    CHECK(radians(180.0f) == Approx(std::numbers::pi));
+    CHECK(radians(180.0f) == Approx(std::numbers::pi_v<float>));
 }

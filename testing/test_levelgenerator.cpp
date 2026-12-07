@@ -63,6 +63,7 @@ TEST_CASE("toLayout never returns an empty level") {
     const Layout layout = LevelGenerator::toLayout(values, {0.f, 1, 400.f});
 
     CHECK(layout[7] == 1);
+    CHECK(std::ranges::count_if(layout, [](int c) { return c > 0; }) == 1);
 }
 
 TEST_CASE("generate yields valid, symmetric, deterministic layouts for any level") {

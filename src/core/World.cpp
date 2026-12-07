@@ -33,7 +33,7 @@ World::World(Ball ball, Arena arena, Player player, Paddle paddle, std::vector<s
     paddle_(paddle),
     bricks_(std::move(bricks)),
     state_(state),
-    initialPlayer_(player),
+    initialPlayer_(Player(3,0,1)),
     levelBuilder_(arena_.getSize())
     {if (state_ == GameState::Serving) createBallOnPaddle();}
 

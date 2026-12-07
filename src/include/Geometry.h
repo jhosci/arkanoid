@@ -1,5 +1,4 @@
 #pragma once
-#include <numbers>
 
 // Vector2d is a structure of a pair of floats, like sfml::vector2f
 // float x, float y

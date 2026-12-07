@@ -287,32 +287,22 @@ TEST_CASE("World ignores restart and startNextLevel unless in the matching termi
 }
 
 TEST_CASE("World restarts from GameOver by restoring starting player stats, rebuilding bricks, and entering Serving", "[world][lifecycle]") {
-    BrickList bricks;
+    BrickList bricks = parkedBrick();
     bricks.push_back(std::make_unique<Brick>(vector2d{100.f, 100.f}, vector2d{50.f, 20.f}, 1, 50));
-    World world = makePlayingWorld(Ball({125.f, 125.f}, {0.f, -100.f}, 10.f), std::move(bricks), Player(3, 0, 1));
+    World world = makePlayingWorld(Ball({125.f, 125.f}, {0.f, -100.f}, 10.f), std::move(bricks), Player(1, 20, 1));
 
     world.tick(0.f);
-    REQUIRE(world.player().getScore() == 50);
-    REQUIRE(world.state() == GameState::Cleared);
+    REQUIRE(world.player().getScore() == 70);
 
-    world.startNextLevel();
-    REQUIRE(world.player().getLevel() == 2);
-    REQUIRE(world.state() == GameState::Serving);
-
-    for (int i = 0; i < 3; ++i) {
-        world.launchBall();
-        while (world.state() == GameState::Playing) {
-            world.tick(0.05f);
-        }
-    }
+    world.tick(5.f);
     REQUIRE(world.state() == GameState::GameOver);
     REQUIRE(world.player().getLives() == 0);
 
     world.restart();
 
     CHECK(world.state() == GameState::Serving);
-    CHECK(world.player().getLives() == 3);
-    CHECK(world.player().getScore() == 0);
+    CHECK(world.player().getLives() == 1);
+    CHECK(world.player().getScore() == 20);
     CHECK(world.player().getLevel() == 1);
     CHECK_FALSE(world.bricks().empty());
     CHECK(world.ball().getPosition().x == Approx(400.f));

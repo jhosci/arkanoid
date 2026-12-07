@@ -1,5 +1,3 @@
-// the most basic playable level will be just a grid full of std bricks
-// soon™ there will be drawing levels from file input
 #pragma once
 #include "Brick.h"
 #include "Layout.h"

@@ -1,20 +1,14 @@
 #include "Renderer.h"
 
 namespace {
-    sf::Vector2f vectorSFML(vector2d v) {return {v.x, v.y};}
-
-    // will do different colors based on bricks hp (red=3, yellow=2, green=1)
+    // color by current HP: green 1, yellow 2, orange 3, red 4, purple 5 and up
     sf::Color brickColor(int hp) {
-        switch (hp)
-        {
-        case 1:
-            return sf::Color(90, 200, 120);
-        case 2:
-            return sf::Color(240, 200, 80);
-        case 3:
-            return sf::Color(230, 120, 70);
-        default:
-            return sf::Color(200, 70, 90);
+        switch (hp) {
+        case 1:  return sf::Color(90, 200, 120);
+        case 2:  return sf::Color(240, 200, 80);
+        case 3:  return sf::Color(230, 120, 70);
+        case 4:  return sf::Color(200, 70, 90);
+        default: return sf::Color(150, 90, 200);
         }
     }
 }
@@ -23,8 +17,6 @@ void Renderer::drawBricks(sf::RenderTarget& target, const World& world) const {
     sf::RectangleShape rectangle;
 
     for (const auto& brick : world.bricks()) {
-        const vector2d position = brick->getPosition();
-        const vector2d size = brick->getSize();
 
         rectangle.setPosition(vectorSFML(brick->getPosition()));
         rectangle.setSize(vectorSFML(brick->getSize()));

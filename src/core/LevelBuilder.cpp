@@ -29,15 +29,15 @@ std::vector<std::unique_ptr<Brick>> LevelBuilder::demoLevel() const {
 
 
 std::vector<std::unique_ptr<Brick>> LevelBuilder::build(const Layout& layout) const {
-    if (layout.size() != (COLUMNS * ROWS)) throw std::invalid_argument("Layout must have COLUMNS * ROWS cells");
+    if (layout.size() != static_cast<std::size_t>(COLUMNS * ROWS)) throw std::invalid_argument("Layout must have COLUMNS * ROWS cells");
 
     std::vector<std::unique_ptr<Brick>> bricks;
 
     for (int i = 0; i < layout.size(); i++) {
         if (layout[i] <= 0) continue;
 
-        const float column = i % COLUMNS;
-        const float row = i / COLUMNS;
+        const int column = static_cast<int>(i) % COLUMNS;
+        const int row = static_cast<int>(i) / COLUMNS;
 
         bricks.push_back(std::make_unique<Brick>(
             brickPosition(column, row),
