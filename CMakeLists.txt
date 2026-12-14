@@ -47,6 +47,7 @@ set(GAME_CORE_SOURCES
     src/core/LevelBuilder.cpp
     src/core/LevelParameters.cpp
     src/core/LevelGenerator.cpp
+    src/core/Savefile.cpp
 )
 
 add_library(GameCore ${GAME_CORE_SOURCES})
@@ -57,6 +58,7 @@ add_executable(Arkanoid
     src/app/Renderer.cpp
     src/app/Controller.cpp
     src/app/Game.cpp
+    src/app/Menu.cpp
     )
 target_link_libraries(Arkanoid PUBLIC GameCore SFML::Graphics)
 

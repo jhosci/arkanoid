@@ -90,14 +90,14 @@ Renderer::Renderer(const std::filesystem::path& fontPath) {
     } 
 }
 
-void Renderer::drawText(sf::RenderTarget& target, const std::string& string, unsigned textSize,sf::Vector2f position, float alignment) const {
+void Renderer::drawText(sf::RenderTarget& target, const std::string& string, unsigned textSize,sf::Vector2f position, float alignment, sf::Color color) const {
     sf::Text text(font, string, textSize);
     
     const sf::FloatRect textBox = text.getLocalBounds();
     text.setOrigin({textBox.position.x + textBox.size.x * alignment, textBox.position.y});
     text.setPosition(position);
 
-    text.setFillColor(sf::Color::White);
+    text.setFillColor(color);
 
     target.draw(text);
 }
@@ -150,4 +150,24 @@ void Renderer::drawDevMenu(sf::RenderTarget& target, const World& world) const {
         "F6  clear level";
 
     drawText(target, text, 16, {10.f, 36.f}, 0.f);
+}
+
+void Renderer::drawMenu(sf::RenderTarget& target, const Menu& menu) const {
+    const sf::Vector2f size = target.getView().getSize();
+
+    drawText(target, "ARKANOID", 64, {size.x / 2.f, size.y * 0.2f}, 0.5f);
+
+    float y = size.y * 0.45f;
+    for (std::size_t i = 0; i < menu.entries().size(); ++i) {
+        const bool selected = (i == menu.selectedIndex());
+        const sf::Color color = selected ? sf::Color(240, 200, 80) : sf::Color(180, 180, 180);
+        const std::string label = selected ? "> " + menu.entries()[i].label + " <"
+                                           : menu.entries()[i].label;
+
+        drawText(target, label, 28, {size.x / 2.f, y}, 0.5f, color);
+        y += 50.f;
+    }
+
+    drawText(target, "Up/Down: move   Enter: select   Esc: quit", 16,
+             {size.x / 2.f, size.y * 0.92f}, 0.5f, sf::Color(120, 120, 120));
 }

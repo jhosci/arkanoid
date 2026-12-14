@@ -22,6 +22,7 @@ class World {
         std::vector<std::unique_ptr<Brick>> bricks_;
         GameState state_; 
         Player initialPlayer_; // used to reset the game
+        Player checkpoint_; // player as it was when the current level started, what save stores
         LevelBuilder levelBuilder_;
         LevelGenerator levelGenerator_;
 
@@ -50,6 +51,13 @@ class World {
         void restart();
         void startNextLevel();
         // tick is the main game loop (under graphics, just core)
+
+        // what to save: the player at the start of the current level (the next level, if this one is already cleared)
+        Player checkpoint() const;
+        // continue a saved game: starts the saved level with the saved stats
+        void resumeFrom(const Player& saved);
+
+
         void tick(float dt);
     
         // controls

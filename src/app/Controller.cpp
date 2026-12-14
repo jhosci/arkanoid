@@ -22,3 +22,14 @@ void Controller::handleDevEvent(const sf::Event& event, World& world) const {
     else if (key->code == devGameOver_)      world.forceGameOver();
     else if (key->code == devClear_)         world.forceClear();
 }
+
+std::optional<MenuAction> Controller::handleMenuEvent(const sf::Event& event, Menu& menu) const {
+    const auto* key = event.getIf<sf::Event::KeyPressed>();
+    if (!key) return std::nullopt;
+
+    if (key->code == menuUp_)   menu.moveUp();
+    if (key->code == menuDown_) menu.moveDown();
+    if (key->code == confirm_)  return menu.selectedAction();
+
+    return std::nullopt;
+}

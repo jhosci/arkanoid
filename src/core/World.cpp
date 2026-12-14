@@ -34,6 +34,7 @@ World::World(Ball ball, Arena arena, Player player, Paddle paddle, std::vector<s
     bricks_(std::move(bricks)),
     state_(state),
     initialPlayer_(player),
+    checkpoint_(player),
     levelBuilder_(arena_.getSize())
     {if (state_ == GameState::Serving) createBallOnPaddle();}
 
@@ -42,6 +43,7 @@ World::World(Ball ball, Arena arena, Player player, Paddle paddle, GameState sta
     {if (state_ == GameState::Serving) beginLevel();}
 
 void World::beginLevel() {
+    checkpoint_ = player_;
     const int level = player_.getLevel();
 
     bricks_ = (level == 0) ? levelBuilder_.demoLevel() : levelBuilder_.build(levelGenerator_.generate(level));
@@ -69,6 +71,19 @@ void World::startNextLevel() {
     player_.nextLevel();
     beginLevel();
 }    
+
+Player World::checkpoint() const {
+    if (state_ != GameState::Cleared) return checkpoint_;
+
+    Player next = player_;
+    next.nextLevel();
+    return next;
+}
+
+void World::resumeFrom(const Player& saved) {
+    player_ = saved;
+    beginLevel();
+}
 
 // check ball collision with arena walls
 void World::handleWalls() {
