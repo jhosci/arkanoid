@@ -5,3 +5,4 @@ build/
 CMakePresets.json
 notes
 .continue/
+savegame.txt
